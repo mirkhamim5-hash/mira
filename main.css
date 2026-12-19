@@ -3946,20 +3946,25 @@ body {
   }
 }
 
-#works figure.is-hint [role="slider"]::after {
+#works figure [role="slider"]::after {
   content: "";
   position: absolute;
   inset: -2px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.5);
   pointer-events: none;
-  animation: slider-ping 1.5s ease-out 0.2s 2 both;
+  animation: slider-ping 3.8s ease-out 0.4s infinite;
 }
 
 @keyframes slider-ping {
   0% {
     transform: scale(1);
-    opacity: 0.7;
+    opacity: 0.6;
+  }
+
+  22% {
+    transform: scale(1.9);
+    opacity: 0;
   }
 
   100% {
@@ -3978,7 +3983,9 @@ body {
   }
 
   #works figure::after,
-  #works figure.is-hint [role="slider"]::after {
+  #works figure [role="slider"]::after,
+  #services .shine::before,
+  #works .grid > figure .select-none::before {
     animation: none !important;
     display: none;
   }
@@ -4018,4 +4025,60 @@ body {
     transform: none !important;
     translate: 0 !important;
   }
+}
+
+
+/* ==========================================================================
+   7. MICROANIMATIONS — авто-блики и пульс ползунка (видны и без наведения,
+      в том числе на телефоне)
+   ========================================================================== */
+
+#services .shine::before,
+#works .grid > figure .select-none::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  z-index: 2;
+  width: 45%;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+  transform: skewX(-18deg) translateX(-160%);
+  animation: auto-shimmer 6.5s var(--lux) infinite;
+}
+
+#works .grid > figure .select-none::before {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+}
+
+#services .grid > :nth-child(2) .shine::before { animation-delay: 0.9s; }
+#services .grid > :nth-child(6) .shine::before { animation-delay: 1.7s; }
+#services .grid > :nth-child(3) .shine::before { animation-delay: 2.4s; }
+#services .grid > :nth-child(4) .shine::before { animation-delay: 3.2s; }
+#services .grid > :nth-child(5) .shine::before { animation-delay: 4.2s; }
+#services .grid > :nth-child(1) .shine::before { animation-delay: 5.3s; }
+
+#works .grid > figure:nth-child(2n) .select-none::before { animation-delay: 2.6s; }
+#works .grid > figure:nth-child(3n) .select-none::before { animation-delay: 4.1s; }
+
+@keyframes auto-shimmer {
+  0%, 84% {
+    opacity: 0;
+    transform: skewX(-18deg) translateX(-160%);
+  }
+
+  87% {
+    opacity: 1;
+  }
+
+  99%, 100% {
+    opacity: 0;
+    transform: skewX(-18deg) translateX(380%);
+  }
+}
+
+#works figure.is-in:active {
+  scale: 0.985;
 }

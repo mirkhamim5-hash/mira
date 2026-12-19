@@ -829,15 +829,4 @@ window.MIRA_PRICING = {
     box.addEventListener("pointerleave", off);
   });
 
-  if (hintIoSupported() && $$("#works figure").length) {
-    var hintIo = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        e.target.classList.add("is-hint");
-        hintIo.unobserve(e.target);
-      });
-    }, { threshold: 0.45 });
-    $$("#works figure").forEach(function (f) { hintIo.observe(f); });
-  }
-  function hintIoSupported() { return "IntersectionObserver" in window && !reduced; }
 })();
