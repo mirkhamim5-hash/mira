@@ -3779,9 +3779,9 @@ body {
   z-index: 95;
   display: grid;
   place-items: center;
-  background: radial-gradient(60% 60% at 50% 45%, #111111 0%, #080808 70%);
+  background: radial-gradient(60% 60% at 50% 45%, #131313 0%, #080808 72%);
   pointer-events: none;
-  animation: mira-intro-out 0.9s var(--lux) 0.85s forwards;
+  animation: mira-intro-out 0.95s var(--lux) 0.95s forwards;
 }
 
 .mira-intro-mark {
@@ -3793,8 +3793,21 @@ body {
 }
 
 .mira-intro-mark svg {
-  width: 54px;
-  height: 54px;
+  width: 58px;
+  height: 58px;
+  overflow: visible;
+}
+
+.mira-intro-path {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: mira-intro-draw 0.9s var(--lux) 0.15s forwards;
+}
+
+@keyframes mira-intro-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 .mira-intro-word {
@@ -3844,11 +3857,11 @@ body {
 
 @keyframes mira-intro-out {
   0% {
-    opacity: 1;
+    clip-path: inset(0 0 0 0);
   }
 
   100% {
-    opacity: 0;
+    clip-path: inset(0 0 100% 0);
     visibility: hidden;
   }
 }
@@ -3856,5 +3869,153 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .mira-intro {
     display: none;
+  }
+}
+
+
+/* ==========================================================================
+   5. MICROANIMATIONS — усиление: вход, подсказки, блик
+   ========================================================================== */
+
+/* --- Карточки услуг: вход с лёгким масштабом и нажатие --- */
+#services .grid > [data-reveal] {
+  transform: translateY(42px) scale(0.97);
+  transition: opacity 1s var(--lux), transform 1.1s var(--lux);
+}
+
+#services .grid > [data-reveal].is-in {
+  transform: none;
+}
+
+#services article {
+  transition: transform 0.7s var(--lux), box-shadow 0.6s var(--lux), scale 0.3s ease;
+}
+
+#services article:active {
+  scale: 0.985;
+}
+
+#services article::after {
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.16), transparent 68%);
+}
+
+/* --- Портфолио: вход с масштабом, блик по наведению, подсказка ползунка --- */
+#works figure {
+  transition: opacity 1s var(--lux), transform 0.7s var(--lux), scale 1s var(--lux), border-color 0.5s ease, box-shadow 0.6s var(--lux);
+}
+
+#works figure[data-reveal] {
+  scale: 0.97;
+}
+
+#works figure[data-reveal].is-in {
+  scale: 1;
+}
+
+#works figure::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  z-index: 3;
+  width: 45%;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+  transform: skewX(-18deg) translateX(-160%);
+}
+
+#works figure:hover::after {
+  animation: fig-shine 1.1s var(--lux) forwards;
+}
+
+@keyframes fig-shine {
+  0% {
+    opacity: 0;
+    transform: skewX(-18deg) translateX(-160%);
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: skewX(-18deg) translateX(360%);
+  }
+}
+
+#works figure.is-hint [role="slider"]::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  pointer-events: none;
+  animation: slider-ping 1.5s ease-out 0.2s 2 both;
+}
+
+@keyframes slider-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #services .grid > [data-reveal] {
+    transform: none !important;
+  }
+
+  #works figure[data-reveal] {
+    scale: 1 !important;
+  }
+
+  #works figure::after,
+  #works figure.is-hint [role="slider"]::after {
+    animation: none !important;
+    display: none;
+  }
+}
+
+
+/* ==========================================================================
+   6. MICROANIMATIONS — наклон карточек услуг за курсором, усиление ховера
+   ========================================================================== */
+
+#services article {
+  transform-style: preserve-3d;
+  transition: transform 0.28s ease-out, translate 0.6s var(--lux), box-shadow 0.6s var(--lux), scale 0.3s ease;
+}
+
+#services article:hover {
+  translate: 0 -8px;
+}
+
+#services article:hover > div.shine > img {
+  scale: 1.1;
+}
+
+#works figure:hover,
+#works figure:focus-within {
+  transform: translateY(-8px);
+}
+
+#works figure:hover div.select-none img,
+#works figure:focus-within div.select-none img {
+  transform: scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #services article,
+  #services article:hover {
+    transform: none !important;
+    translate: 0 !important;
   }
 }

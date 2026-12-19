@@ -127,9 +127,9 @@ window.MIRA_PRICING = {
       revealAll($("header"));
       var home = $("#home");
       if (!home) return;
-      $$("[data-reveal]", home).forEach(function (el, i) { el.style.transitionDelay = 0.35 + i * 0.12 + "s"; });
+      $$("[data-reveal]", home).forEach(function (el, i) { el.style.transitionDelay = 0.45 + i * 0.12 + "s"; });
       var veil = $(".mira-intro");
-      if (veil) setTimeout(function () { revealAll(home); }, 260);
+      if (veil) setTimeout(function () { revealAll(home); }, 380);
       else revealAll(home);
     });
   }
@@ -802,8 +802,17 @@ window.MIRA_PRICING = {
     if (!card) return;
     card.addEventListener("pointermove", function (e) {
       var r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", Math.round(((e.clientX - r.left) / r.width) * 100) + "%");
-      card.style.setProperty("--my", Math.round(((e.clientY - r.top) / r.height) * 100) + "%");
+      var px = (e.clientX - r.left) / r.width;
+      var py = (e.clientY - r.top) / r.height;
+      card.style.setProperty("--mx", Math.round(px * 100) + "%");
+      card.style.setProperty("--my", Math.round(py * 100) + "%");
+      if (reduced || e.pointerType === "touch") return;
+      var rx = ((0.5 - py) * 5).toFixed(2);
+      var ry = ((px - 0.5) * 6).toFixed(2);
+      card.style.transform = "perspective(900px) rotateX(" + rx + "deg) rotateY(" + ry + "deg)";
+    });
+    card.addEventListener("pointerleave", function () {
+      card.style.transform = "";
     });
   });
 
@@ -819,4 +828,16 @@ window.MIRA_PRICING = {
     box.addEventListener("pointercancel", off);
     box.addEventListener("pointerleave", off);
   });
+
+  if (hintIoSupported() && $$("#works figure").length) {
+    var hintIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("is-hint");
+        hintIo.unobserve(e.target);
+      });
+    }, { threshold: 0.45 });
+    $$("#works figure").forEach(function (f) { hintIo.observe(f); });
+  }
+  function hintIoSupported() { return "IntersectionObserver" in window && !reduced; }
 })();
