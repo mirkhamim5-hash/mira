@@ -122,10 +122,15 @@ window.MIRA_PRICING = {
     }, { rootMargin: "0px 0px -80px 0px" });
     $$("[data-reveal]").forEach(function (el) { if (!el.closest("#home") && !el.closest("header")) io.observe(el); });
     $$("h2").forEach(function (h) { if ($("[data-word]", h)) io.observe(h); });
-    // Первый экран — сразу
+    // Первый экран — после заставки, каскадом
     requestAnimationFrame(function () {
       revealAll($("header"));
-      revealAll($("#home"));
+      var home = $("#home");
+      if (!home) return;
+      $$("[data-reveal]", home).forEach(function (el, i) { el.style.transitionDelay = 0.35 + i * 0.12 + "s"; });
+      var veil = $(".mira-intro");
+      if (veil) setTimeout(function () { revealAll(home); }, 260);
+      else revealAll(home);
     });
   }
 
