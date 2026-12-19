@@ -3626,3 +3626,147 @@ body {
 #map .leaflet-control-attribution a {
   color: rgba(255, 255, 255, 0.85);
 }
+
+/* ==========================================================================
+   4. MICROANIMATIONS — карточки услуг и портфолио
+   ========================================================================== */
+
+/* ---------- Карточки услуг ---------- */
+#services article {
+  transition: transform 0.7s var(--lux), box-shadow 0.6s var(--lux);
+  will-change: transform;
+}
+
+#services article::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.12), transparent 65%);
+}
+
+#services article:hover::after,
+#services article:focus-within::after {
+  opacity: 1;
+}
+
+#services article:hover,
+#services article:focus-within {
+  box-shadow: 0 30px 60px -32px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(255, 255, 255, 0.07), 0 0 40px -16px rgba(226, 230, 235, 0.22);
+}
+
+#services article > div.shine > span.absolute {
+  transition: transform 0.6s var(--lux), color 0.4s ease, letter-spacing 0.6s var(--lux);
+}
+
+#services article:hover > div.shine > span.absolute,
+#services article:focus-within > div.shine > span.absolute {
+  transform: translateY(-1px);
+  color: rgba(255, 255, 255, 0.95);
+  letter-spacing: 0.45em;
+}
+
+#services article div[class*="text-white/45"] {
+  transition: color 0.4s ease, transform 0.5s var(--lux);
+}
+
+#services article:hover div[class*="text-white/45"],
+#services article:focus-within div[class*="text-white/45"] {
+  color: rgba(255, 255, 255, 0.75);
+  transform: translateX(2px);
+}
+
+#services article button:active {
+  transform: scale(0.96);
+}
+
+/* ---------- Портфолио ---------- */
+#works figure {
+  transition: opacity 1s var(--lux), transform 0.7s var(--lux), border-color 0.5s ease, box-shadow 0.6s var(--lux);
+  will-change: transform;
+}
+
+#works figure:hover,
+#works figure:focus-within {
+  transform: translateY(-6px);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 34px 70px -36px rgba(0, 0, 0, 0.95), 0 0 40px -18px rgba(226, 230, 235, 0.25);
+}
+
+#works figure div.select-none img {
+  transition: transform 1.4s var(--lux);
+  will-change: transform;
+}
+
+#works figure:hover div.select-none img,
+#works figure:focus-within div.select-none img {
+  transform: scale(1.045);
+}
+
+#works figure [role="slider"] {
+  transition: scale 0.4s var(--lux), box-shadow 0.4s ease, border-color 0.4s ease, background 0.4s ease;
+}
+
+#works figure:hover [role="slider"],
+#works figure:focus-within [role="slider"] {
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.08), 0 0 28px rgba(255, 255, 255, 0.35);
+}
+
+#works figure [role="slider"]:active,
+#works figure div.select-none.is-dragging [role="slider"] {
+  scale: 1.12;
+  box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.12), 0 0 36px rgba(255, 255, 255, 0.45);
+}
+
+#works figcaption > div > p:first-child {
+  transition: transform 0.5s var(--lux);
+}
+
+#works figure:hover figcaption > div > p:first-child,
+#works figure:focus-within figcaption > div > p:first-child {
+  transform: translateX(3px);
+}
+
+#works figcaption button {
+  transition: transform 0.5s var(--lux), border-color 0.4s ease, background 0.4s ease, color 0.4s ease;
+}
+
+#works figure:hover figcaption button,
+#works figure:focus-within figcaption button {
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+#works figcaption button:hover {
+  transform: scale(1.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #services article,
+  #services article::after,
+  #services article > div.shine > span.absolute,
+  #services article div[class*="text-white/45"],
+  #works figure,
+  #works figure div.select-none img,
+  #works figure [role="slider"],
+  #works figcaption > div > p:first-child,
+  #works figcaption button {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  #services article:hover,
+  #services article:focus-within,
+  #works figure:hover,
+  #works figure:focus-within,
+  #works figure:hover div.select-none img,
+  #works figure:focus-within div.select-none img,
+  #works figure:hover figcaption > div > p:first-child,
+  #works figure:focus-within figcaption > div > p:first-child,
+  #works figcaption button:hover {
+    transform: none !important;
+  }
+}

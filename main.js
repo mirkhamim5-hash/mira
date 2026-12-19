@@ -789,4 +789,29 @@ window.MIRA_PRICING = {
     }, { rootMargin: "-10% 0px -10% 0px" });
     busySections.forEach(function (s) { fabIo.observe(s); });
   }
+
+  /* ---------------- Микроанимации: карточки услуг и портфолио ---------------- */
+  $$("#services .grid > [data-reveal]").forEach(function (wrap, i) {
+    var card = $("article", wrap);
+    wrap.style.transitionDelay = (i % 3) * 0.09 + "s";
+    if (!card) return;
+    card.addEventListener("pointermove", function (e) {
+      var r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", Math.round(((e.clientX - r.left) / r.width) * 100) + "%");
+      card.style.setProperty("--my", Math.round(((e.clientY - r.top) / r.height) * 100) + "%");
+    });
+  });
+
+  $$("#works figure[data-reveal]").forEach(function (f, i) {
+    f.style.transitionDelay = (i % 2) * 0.08 + "s";
+  });
+
+  $$("#works figure div.select-none").forEach(function (box) {
+    var on = function () { box.classList.add("is-dragging"); };
+    var off = function () { box.classList.remove("is-dragging"); };
+    box.addEventListener("pointerdown", on);
+    box.addEventListener("pointerup", off);
+    box.addEventListener("pointercancel", off);
+    box.addEventListener("pointerleave", off);
+  });
 })();
