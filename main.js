@@ -14,31 +14,34 @@ window.MIRA_CONFIG = {
      2) whatsappNumber — если обработчика нет, форма откроет WhatsApp с готовым текстом заявки.
         Формат: "79990000000". */
   leadEndpoint: "",
-  whatsappNumber: ""
+  whatsappNumber: "998909809000",
+  telegramUrl: "https://t.me/+998909809000",
+  city: "Ташкент, Узбекистан",
+  mapCenter: [41.3111, 69.2406]
 };
 
 window.MIRA_SERVICES = [
-  { id: "polishing", title: "Полировка кузова", price: null,
+  { id: "polishing", title: "Полировка кузова", price: "от 2 500 000 сум", from: 2500000, hours: 6,
     image: MIRA_IMG["1617654112368-307921291f42"],
     description: "Многоступенчатая полировка возвращает лаку глубину и зеркальный блеск. Удаляем голограммы, паутинку и мелкие царапины, сохраняя максимум заводского покрытия.",
     includes: ["Диагностика и замер толщины ЛКП", "Подготовка: мойка, деконтаминация, глина", "Абразивная и финишная полировка", "Контроль результата при профессиональном освещении"] },
-  { id: "ceramic", title: "Керамическое покрытие", price: null,
+  { id: "ceramic", title: "Керамическое покрытие", price: "от 5 500 000 сум", from: 5500000, hours: 12,
     image: MIRA_IMG["1617814076367-b759c7d7e738"],
     description: "Керамика формирует на лаке твёрдый прозрачный слой: усиливает блеск, отталкивает воду и грязь, упрощает уход и защищает от реагентов и ультрафиолета.",
     includes: ["Подготовка и обезжиривание поверхности", "Нанесение состава в контролируемых условиях", "Обработка дисков, стёкол и пластика — по запросу", "Рекомендации по уходу после нанесения"] },
-  { id: "interior", title: "Химчистка салона", price: null,
+  { id: "interior", title: "Химчистка салона", price: "от 1 500 000 сум", from: 1500000, hours: 5,
     image: MIRA_IMG["1610647752706-3bb12232b3ab"],
     description: "Глубокая очистка всех поверхностей салона: сидений, потолка, ковров, пластика и труднодоступных мест. Подбираем средства под каждый материал.",
     includes: ["Очистка текстиля, ковров и потолка", "Деликатная обработка пластика и панелей", "Чистка швов, дефлекторов и стыков", "Финальная сушка и защита поверхностей"] },
-  { id: "ppf", title: "Оклейка защитной плёнкой", price: null,
+  { id: "ppf", title: "Оклейка защитной плёнкой", price: "от 9 000 000 сум", from: 9000000, hours: 16,
     image: MIRA_IMG["1606664515524-ed2f786a0bd6"],
     description: "Прозрачная или матовая полиуретановая плёнка берёт на себя сколы, пескоструй и мелкие царапины, сохраняя заводское покрытие в идеальном состоянии.",
     includes: ["Подбор плёнки и зон оклейки", "Подготовка кузова к нанесению", "Аккуратная оклейка с заворотом кромок", "Контроль качества и рекомендации"] },
-  { id: "wash", title: "Детейлинг-мойка", price: null,
+  { id: "wash", title: "Детейлинг-мойка", price: "от 350 000 сум", from: 350000, hours: 2,
     image: MIRA_IMG["1520340356584-f9917d1eea6f"],
     description: "Безопасная многофазная мойка без риска появления царапин: двухведёрный метод, мягкие материалы и очистка мест, которые пропускает обычная мойка.",
     includes: ["Предварительная бесконтактная мойка", "Ручная мойка двухведёрным методом", "Очистка дисков, арок и проёмов", "Бережная сушка и финишная обработка"] },
-  { id: "leather", title: "Уход за кожаным салоном", price: null,
+  { id: "leather", title: "Уход за кожаным салоном", price: "от 1 200 000 сум", from: 1200000, hours: 3,
     image: MIRA_IMG["1599912027611-484b9fc447af"],
     description: "Деликатно очищаем кожу от загрязнений, восстанавливаем её мягкость и наносим защитный состав, который сохраняет фактуру и предотвращает растрескивание.",
     includes: ["Оценка состояния и типа кожи", "Деликатная очистка и обезжиривание", "Кондиционирование и питание", "Нанесение защитного состава"] }
@@ -55,6 +58,21 @@ window.MIRA_WORKS = [
   { id: "w7", title: "Кожаный салон", service: "leather" },
   { id: "w8", title: "Серебристое купе", service: "ceramic" }
 ];
+
+/* Калькулятор стоимости: множитель по классу автомобиля.
+   Цены и время услуг — выше, в MIRA_SERVICES (поля from и hours).
+   Все цифры ориентировочные — замените на свои реальные тарифы. */
+window.MIRA_PRICING = {
+  currency: "сум",
+  classes: [
+    { id: "hatch", title: "Хэтчбек", factor: 0.9 },
+    { id: "sedan", title: "Седан", factor: 1 },
+    { id: "crossover", title: "Кроссовер / SUV", factor: 1.2 },
+    { id: "suv", title: "Внедорожник", factor: 1.4 }
+  ],
+  defaultClass: "sedan",
+  defaultServices: ["polishing"]
+};
 
 (function () {
   "use strict";
@@ -398,6 +416,8 @@ window.MIRA_WORKS = [
       phone: $("#lead-phone").value,
       car: $("#lead-car").value,
       service: $("#lead-service").value,
+      date: ($("#lead-date") && $("#lead-date").value) || "",
+      time: ($("#lead-time") && $("#lead-time").value) || "any",
       comment: $("#lead-comment").value,
       consent: $("#lead-consent").checked,
       website: (form.elements.website || {}).value || ""
@@ -413,6 +433,11 @@ window.MIRA_WORKS = [
     if (car.length < 2) e.car = "Укажите марку и модель автомобиля";
     else if (car.length > 80) e.car = "Слишком длинное значение";
     if (allowed.indexOf(d.service) === -1) e.service = "Выберите интересующую услугу";
+    if (d.date) {
+      var ts = new Date(d.date + "T00:00:00");
+      var today = new Date(); today.setHours(0, 0, 0, 0);
+      if (isNaN(ts.getTime()) || ts < today) e.date = "Выберите сегодняшнюю или будущую дату";
+    }
     if (d.comment.length > 1000) e.comment = "Комментарий — не более 1000 символов";
     if (!d.consent) e.consent = "Необходимо согласие на обработку данных";
     return e;
@@ -454,6 +479,27 @@ window.MIRA_WORKS = [
     return out;
   }
   function serviceLabel(v) { return v === "consult" ? "Нужна консультация" : serviceTitle(v) || v; }
+  var TIME_LABELS = { any: "Любое время", morning: "Утро, 09:00–12:00", day: "День, 12:00–16:00", evening: "Вечер, 16:00–21:00" };
+  function timeLabel(v) { return TIME_LABELS[v] || TIME_LABELS.any; }
+  function dateLabel(v) {
+    if (!v) return "Любой день";
+    var dt = new Date(v + "T00:00:00");
+    if (isNaN(dt.getTime())) return v;
+    var months = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
+    return dt.getDate() + " " + months[dt.getMonth()] + " " + dt.getFullYear();
+  }
+  function leadText(d) {
+    return [
+      "Новая заявка с сайта MIRA", "",
+      "Имя: " + d.name.trim(),
+      "Телефон: " + d.phone.trim(),
+      "Автомобиль: " + d.car.trim(),
+      "Услуга: " + serviceLabel(d.service),
+      "Желаемый день: " + dateLabel(d.date),
+      "Удобное время: " + timeLabel(d.time),
+      d.comment.trim() ? "Комментарий: " + d.comment.trim() : ""
+    ].filter(Boolean).join("\n");
+  }
 
   function showError(msg) {
     var box = $("[data-form-error]", form);
@@ -487,7 +533,7 @@ window.MIRA_WORKS = [
   }
 
   if (form) {
-    ["name", "phone", "car", "service", "comment", "consent"].forEach(function (key) {
+    ["name", "phone", "car", "service", "date", "comment", "consent"].forEach(function (key) {
       var input = document.getElementById("lead-" + key);
       input.addEventListener("blur", function () { touched[key] = true; setError(key, validate(data())[key]); });
       input.addEventListener(key === "consent" || key === "service" ? "change" : "input", function () {
@@ -502,19 +548,12 @@ window.MIRA_WORKS = [
       clearError();
       var d = data();
       var errs = validate(d);
-      ["name", "phone", "car", "service", "comment", "consent"].forEach(function (k) { touched[k] = true; setError(k, errs[k]); });
+      ["name", "phone", "car", "service", "date", "comment", "consent"].forEach(function (k) { touched[k] = true; setError(k, errs[k]); });
       var keys = Object.keys(errs);
       if (keys.length) { document.getElementById("lead-" + keys[0]).focus(); return; }
       if (d.website) { showSuccess(); return; }
 
-      var text = [
-        "Новая заявка с сайта MIRA", "",
-        "Имя: " + d.name.trim(),
-        "Телефон: " + d.phone.trim(),
-        "Автомобиль: " + d.car.trim(),
-        "Услуга: " + serviceLabel(d.service),
-        d.comment.trim() ? "Комментарий: " + d.comment.trim() : ""
-      ].filter(Boolean).join("\n");
+      var text = leadText(d);
 
       // 1) Серверный обработчик (рекомендуется)
       if (CONFIG.leadEndpoint) {
@@ -541,7 +580,213 @@ window.MIRA_WORKS = [
     });
   }
 
+  /* ---------------- Дата визита: минимум — сегодня ---------------- */
+  var dateInput = $("#lead-date");
+  if (dateInput) {
+    var now0 = new Date();
+    var pad2 = function (n) { return String(n).padStart(2, "0"); };
+    dateInput.min = now0.getFullYear() + "-" + pad2(now0.getMonth() + 1) + "-" + pad2(now0.getDate());
+  }
+
+  /* ---------------- Заявка в Telegram ---------------- */
+  var tgBtn = $("#lead-telegram");
+  if (tgBtn && form) {
+    tgBtn.addEventListener("click", function () {
+      clearError();
+      var d = data();
+      var errs = validate(d);
+      ["name", "phone", "car", "service", "date", "comment", "consent"].forEach(function (k) { touched[k] = true; setError(k, errs[k]); });
+      var keys = Object.keys(errs);
+      if (keys.length) { document.getElementById("lead-" + keys[0]).focus(); return; }
+      window.open("https://t.me/share/url?url=" + encodeURIComponent("https://mirkhamim5-hash.github.io/mira/") + "&text=" + encodeURIComponent(leadText(d)), "_blank", "noopener,noreferrer");
+    });
+  }
+
   /* ---------------- Год в подвале ---------------- */
   var copy = $$("footer p").filter(function (p) { return /©/.test(p.textContent); })[0];
   if (copy) copy.textContent = copy.textContent.replace(/\d{4}/, new Date().getFullYear());
+})();
+
+/* =====================================================================
+   Калькулятор стоимости и интерактивная карта
+   ===================================================================== */
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var SERVICES = window.MIRA_SERVICES || [];
+  var PRICING = window.MIRA_PRICING || { classes: [] };
+  var CURRENCY = PRICING.currency || "сум";
+  var fmt = function (n) {
+    var v = Math.round(n / 10000) * 10000;
+    return v.toLocaleString("ru-RU").replace(/\u202F/g, "\u00A0") + "\u00A0" + CURRENCY;
+  };
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------------- Калькулятор ---------------- */
+  var calc = $("#calculator");
+  if (calc) {
+    var selectedClass = PRICING.defaultClass || (PRICING.classes[0] && PRICING.classes[0].id);
+    var chosen = {};
+    (PRICING.defaultServices || []).forEach(function (id) { chosen[id] = true; });
+
+    var classBox = $("[data-calc-classes]", calc);
+    var serviceBox = $("[data-calc-services]", calc);
+
+    PRICING.classes.forEach(function (c) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "calc-chip";
+      b.setAttribute("role", "radio");
+      b.setAttribute("data-class", c.id);
+      b.innerHTML = '<span class="calc-chip-title">' + c.title + '</span><span class="calc-chip-sub">× ' + String(c.factor).replace(".", ",") + '</span>';
+      b.addEventListener("click", function () { selectedClass = c.id; render(); });
+      classBox.appendChild(b);
+    });
+
+    SERVICES.forEach(function (s) {
+      var label = document.createElement("label");
+      label.className = "calc-opt";
+      label.innerHTML =
+        '<input type="checkbox" class="calc-check" data-service="' + s.id + '"' + (chosen[s.id] ? " checked" : "") + '>' +
+        '<span class="calc-opt-box" aria-hidden="true"></span>' +
+        '<span class="calc-opt-main"><span class="calc-opt-title">' + s.title + '</span>' +
+        '<span class="calc-opt-meta">' + (s.price || "по запросу") + (s.hours ? " · ~" + s.hours + " ч" : "") + '</span></span>';
+      label.querySelector("input").addEventListener("change", function (e) { chosen[s.id] = e.target.checked; render(); });
+      serviceBox.appendChild(label);
+    });
+
+    var elTotal = $("[data-calc-total]", calc);
+    var elTime = $("[data-calc-time]", calc);
+    var elList = $("[data-calc-list]", calc);
+    var elEmpty = $("[data-calc-empty]", calc);
+    var elSummary = $("[data-calc-summary]", calc);
+
+    function classInfo() {
+      return PRICING.classes.filter(function (x) { return x.id === selectedClass; })[0] || { factor: 1, title: "" };
+    }
+    function pickedServices() {
+      return SERVICES.filter(function (s) { return chosen[s.id]; });
+    }
+    function totals(picked, c) {
+      var sum = 0, hours = 0;
+      picked.forEach(function (s) { sum += (s.from || 0) * c.factor; hours += (s.hours || 0); });
+      return { sum: sum, hours: hours };
+    }
+    function render() {
+      $$(".calc-chip", classBox).forEach(function (b) {
+        var on = b.getAttribute("data-class") === selectedClass;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-checked", on ? "true" : "false");
+      });
+      var c = classInfo();
+      var picked = pickedServices();
+      var t = totals(picked, c);
+      if (!picked.length) {
+        elTotal.textContent = "—";
+        elTime.textContent = "—";
+        elList.innerHTML = "";
+        elEmpty.hidden = false;
+        elSummary.textContent = c.title || "—";
+        return;
+      }
+      elEmpty.hidden = true;
+      elTotal.innerHTML = '<span class="calc-nowrap">от ' + fmt(t.sum * 0.9) + '</span> <span class="calc-nowrap">до ' + fmt(t.sum * 1.15) + "</span>";
+      elTime.textContent = t.hours ? (t.hours < 24 ? "≈ " + t.hours + " ч" : "≈ " + Math.ceil(t.hours / 8) + " дн.") : "—";
+      elSummary.textContent = c.title + " · услуг: " + picked.length;
+      elList.innerHTML = picked.map(function (s) {
+        return "<li><span>" + s.title + "</span><span>" + fmt((s.from || 0) * c.factor) + "</span></li>";
+      }).join("");
+    }
+
+    var bookBtn = $("[data-calc-book]", calc);
+    if (bookBtn) bookBtn.addEventListener("click", function () {
+      var picked = pickedServices();
+      var sel = $("#lead-service");
+      if (sel && picked.length) {
+        sel.value = picked[0].id;
+        sel.dispatchEvent(new Event("change", { bubbles: true }));
+        var comment = $("#lead-comment");
+        if (comment && !comment.value.trim()) {
+          var c = classInfo();
+          var t = totals(picked, c);
+          comment.value = "Расчёт: " + picked.map(function (s) { return s.title; }).join(", ") +
+            " · класс: " + c.title + " · ориентир: " + fmt(t.sum * 0.9) + " – " + fmt(t.sum * 1.15) +
+            (t.hours ? " · ~" + t.hours + " ч" : "");
+        }
+      }
+      var b = document.getElementById("booking");
+      if (b) b.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+    });
+
+    var waBtn = $("[data-calc-wa]", calc);
+    if (waBtn) waBtn.addEventListener("click", function () {
+      var picked = pickedServices();
+      if (!picked.length) {
+        if (serviceBox.scrollIntoView) serviceBox.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+        return;
+      }
+      var c = classInfo();
+      var t = totals(picked, c);
+      var text = "Здравствуйте! Расчёт с сайта MIRA:\n" +
+        "Класс: " + c.title + "\n" +
+        "Услуги: " + picked.map(function (s) { return s.title; }).join(", ") + "\n" +
+        "Ориентир: " + fmt(t.sum * 0.9) + " – " + fmt(t.sum * 1.15) +
+        (t.hours ? "\nВремя: ~" + t.hours + " ч" : "");
+      var num = String((window.MIRA_CONFIG || {}).whatsappNumber || "").replace(/\D/g, "");
+      window.open("https://wa.me/" + num + "?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
+    });
+
+    if (!PRICING.classes.length || !SERVICES.length) calc.hidden = true;
+    render();
+  }
+
+  /* ---------------- Интерактивная карта (Leaflet + OpenStreetMap) ---------------- */
+  var mapEl = document.getElementById("map");
+  if (mapEl) {
+    var CENTER = (window.MIRA_CONFIG && window.MIRA_CONFIG.mapCenter) || [41.3111, 69.2406];
+    var osm = "https://www.openstreetmap.org/?mlat=" + CENTER[0] + "&mlon=" + CENTER[1] + "#map=12/" + CENTER[0] + "/" + CENTER[1];
+    var fail = function () {
+      mapEl.classList.add("map-fallback");
+      mapEl.innerHTML = '<div class="map-fallback-inner"><p>Карта не загрузилась.</p><a href="' + osm + '" target="_blank" rel="noopener noreferrer">Открыть Ташкент на OpenStreetMap</a></div>';
+    };
+    var boot = function () {
+      if (!window.L) { fail(); return; }
+      var map = window.L.map(mapEl, { scrollWheelZoom: false, zoomControl: true }).setView(CENTER, 12);
+      if (map.attributionControl) map.attributionControl.setPrefix("");
+      window.L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+        attribution: 'Tiles &copy; <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a> &mdash; Esri, DeLorme, NAVTEQ, OpenStreetMap contributors',
+        maxZoom: 16
+      }).addTo(map);
+      window.L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", {
+        maxZoom: 16
+      }).addTo(map);
+      var icon = window.L.divIcon({ className: "mira-map-pin", html: '<span class="mira-map-pin-dot"></span>', iconSize: [28, 28], iconAnchor: [14, 14] });
+      window.L.marker(CENTER, { icon: icon, title: "MIRA — студия детейлинга" }).addTo(map)
+        .bindPopup("<strong>MIRA</strong><br>студия детейлинга<br>Ташкент, Узбекистан").openPopup();
+      map.on("click", function () { map.scrollWheelZoom.enable(); });
+    };
+    var lcss = document.createElement("link");
+    lcss.rel = "stylesheet";
+    lcss.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+    document.head.appendChild(lcss);
+    var lsc = document.createElement("script");
+    lsc.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+    lsc.onload = boot;
+    lsc.onerror = fail;
+    document.head.appendChild(lsc);
+  }
+
+  /* ---------------- Плавающая кнопка WhatsApp: прячем у блоков записи ---------------- */
+  var fab = $(".fab-wa");
+  if (fab && "IntersectionObserver" in window) {
+    var busySections = ["booking", "calculator"].map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    var fabVis = {};
+    var fabIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { fabVis[e.target.id] = e.isIntersecting; });
+      var hide = Object.keys(fabVis).some(function (k) { return fabVis[k]; });
+      fab.classList.toggle("is-hidden", hide);
+    }, { rootMargin: "-10% 0px -10% 0px" });
+    busySections.forEach(function (s) { fabIo.observe(s); });
+  }
 })();
