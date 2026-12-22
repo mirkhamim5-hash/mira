@@ -3628,180 +3628,53 @@ body {
 }
 
 /* ==========================================================================
-   4. MICROANIMATIONS — карточки услуг и портфолио
+   4. MOTION — вход на сайт, карточки услуг, портфолио
    ========================================================================== */
 
-/* ---------- Карточки услуг ---------- */
-#services article {
-  transition: transform 0.7s var(--lux), box-shadow 0.6s var(--lux);
-  will-change: transform;
-}
-
-#services article::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.5s ease;
-  background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.12), transparent 65%);
-}
-
-#services article:hover::after,
-#services article:focus-within::after {
-  opacity: 1;
-}
-
-#services article:hover,
-#services article:focus-within {
-  box-shadow: 0 30px 60px -32px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(255, 255, 255, 0.07), 0 0 40px -16px rgba(226, 230, 235, 0.22);
-}
-
-#services article > div.shine > span.absolute {
-  transition: transform 0.6s var(--lux), color 0.4s ease, letter-spacing 0.6s var(--lux);
-}
-
-#services article:hover > div.shine > span.absolute,
-#services article:focus-within > div.shine > span.absolute {
-  transform: translateY(-1px);
-  color: rgba(255, 255, 255, 0.95);
-  letter-spacing: 0.45em;
-}
-
-#services article div[class*="text-white/45"] {
-  transition: color 0.4s ease, transform 0.5s var(--lux);
-}
-
-#services article:hover div[class*="text-white/45"],
-#services article:focus-within div[class*="text-white/45"] {
-  color: rgba(255, 255, 255, 0.75);
-  transform: translateX(2px);
-}
-
-#services article button:active {
-  transform: scale(0.96);
-}
-
-/* ---------- Портфолио ---------- */
-#works figure {
-  transition: opacity 1s var(--lux), transform 0.7s var(--lux), border-color 0.5s ease, box-shadow 0.6s var(--lux);
-  will-change: transform;
-}
-
-#works figure:hover,
-#works figure:focus-within {
-  transform: translateY(-6px);
-  border-color: rgba(255, 255, 255, 0.22);
-  box-shadow: 0 34px 70px -36px rgba(0, 0, 0, 0.95), 0 0 40px -18px rgba(226, 230, 235, 0.25);
-}
-
-#works figure div.select-none img {
-  transition: transform 1.4s var(--lux);
-  will-change: transform;
-}
-
-#works figure:hover div.select-none img,
-#works figure:focus-within div.select-none img {
-  transform: scale(1.045);
-}
-
-#works figure [role="slider"] {
-  transition: scale 0.4s var(--lux), box-shadow 0.4s ease, border-color 0.4s ease, background 0.4s ease;
-}
-
-#works figure:hover [role="slider"],
-#works figure:focus-within [role="slider"] {
-  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.08), 0 0 28px rgba(255, 255, 255, 0.35);
-}
-
-#works figure [role="slider"]:active,
-#works figure div.select-none.is-dragging [role="slider"] {
-  scale: 1.12;
-  box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.12), 0 0 36px rgba(255, 255, 255, 0.45);
-}
-
-#works figcaption > div > p:first-child {
-  transition: transform 0.5s var(--lux);
-}
-
-#works figure:hover figcaption > div > p:first-child,
-#works figure:focus-within figcaption > div > p:first-child {
-  transform: translateX(3px);
-}
-
-#works figcaption button {
-  transition: transform 0.5s var(--lux), border-color 0.4s ease, background 0.4s ease, color 0.4s ease;
-}
-
-#works figure:hover figcaption button,
-#works figure:focus-within figcaption button {
-  border-color: rgba(255, 255, 255, 0.45);
-}
-
-#works figcaption button:hover {
-  transform: scale(1.1);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #services article,
-  #services article::after,
-  #services article > div.shine > span.absolute,
-  #services article div[class*="text-white/45"],
-  #works figure,
-  #works figure div.select-none img,
-  #works figure [role="slider"],
-  #works figcaption > div > p:first-child,
-  #works figcaption button {
-    transition: none !important;
-    animation: none !important;
-  }
-
-  #services article:hover,
-  #services article:focus-within,
-  #works figure:hover,
-  #works figure:focus-within,
-  #works figure:hover div.select-none img,
-  #works figure:focus-within div.select-none img,
-  #works figure:hover figcaption > div > p:first-child,
-  #works figure:focus-within figcaption > div > p:first-child,
-  #works figcaption button:hover {
-    transform: none !important;
-  }
-}
-
-
-/* ---------- Entrance reveal: заставка при входе на сайт ---------- */
+/* ---------- 4.1 Заставка при входе: логотип прорисовывается,
+   слово MIRA собирается, линия расходится, шторка уходит вверх ---------- */
 .mira-intro {
   position: fixed;
   inset: 0;
-  z-index: 95;
+  z-index: 120;
   display: grid;
   place-items: center;
-  background: radial-gradient(60% 60% at 50% 45%, #131313 0%, #080808 72%);
+  background: radial-gradient(70% 70% at 50% 45%, #141414 0%, #080808 72%);
   pointer-events: none;
-  animation: mira-intro-out 0.95s var(--lux) 0.95s forwards;
+  will-change: transform;
+  animation: mira-intro-lift 900ms cubic-bezier(.76, 0, .24, 1) 1350ms forwards;
+}
+
+@keyframes mira-intro-lift {
+  0% {
+    transform: translateY(0);
+    visibility: visible;
+  }
+
+  100% {
+    transform: translateY(-101%);
+    visibility: hidden;
+  }
 }
 
 .mira-intro-mark {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
-  animation: mira-intro-mark 1.1s var(--lux) 0.05s both;
+  gap: 20px;
+  animation: mira-intro-mark 900ms var(--lux) 80ms both;
 }
 
 .mira-intro-mark svg {
-  width: 58px;
-  height: 58px;
+  width: 64px;
+  height: 64px;
   overflow: visible;
 }
 
 .mira-intro-path {
   stroke-dasharray: 100;
   stroke-dashoffset: 100;
-  animation: mira-intro-draw 0.9s var(--lux) 0.15s forwards;
+  animation: mira-intro-draw 850ms var(--lux) 150ms forwards;
 }
 
 @keyframes mira-intro-draw {
@@ -3811,26 +3684,52 @@ body {
 }
 
 .mira-intro-word {
-  padding-left: 0.42em;
   font-family: "Unbounded", ui-sans-serif, system-ui, sans-serif;
-  font-size: 20px;
+  font-size: 16px;
   font-weight: 500;
-  letter-spacing: 0.42em;
+  text-transform: uppercase;
   color: #fff;
+  opacity: 0;
+  animation: mira-intro-word 950ms var(--lux) 320ms both;
+}
+
+@keyframes mira-intro-word {
+  0% {
+    opacity: 0;
+    letter-spacing: 1em;
+    transform: translateY(6px);
+  }
+
+  55% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+    letter-spacing: 0.46em;
+    transform: none;
+  }
 }
 
 .mira-intro-bar {
-  width: 132px;
+  width: 150px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
   transform-origin: center;
-  animation: mira-intro-bar 1.2s var(--lux) 0.1s both;
+  transform: scaleX(0);
+  animation: mira-intro-bar 700ms var(--lux) 620ms forwards;
+}
+
+@keyframes mira-intro-bar {
+  to {
+    transform: scaleX(1);
+  }
 }
 
 @keyframes mira-intro-mark {
   from {
     opacity: 0;
-    transform: translateY(14px) scale(0.94);
+    transform: translateY(12px) scale(0.96);
   }
 
   to {
@@ -3839,79 +3738,139 @@ body {
   }
 }
 
-@keyframes mira-intro-bar {
-  from {
-    transform: scaleX(0);
-    opacity: 0;
-  }
-
-  40% {
-    opacity: 1;
-  }
-
-  to {
-    transform: scaleX(1);
-    opacity: 1;
-  }
+/* ---------- 4.2 Первый экран: фото наезжает из масштаба,
+   заголовок и строки поднимаются каскадом после заставки ---------- */
+#home .hero-in {
+  animation: hero-in 1900ms var(--lux) 1050ms both;
 }
 
-@keyframes mira-intro-out {
-  0% {
-    clip-path: inset(0 0 0 0);
-  }
-
-  100% {
-    clip-path: inset(0 0 100% 0);
-    visibility: hidden;
-  }
+#home [data-reveal] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.9s var(--lux), transform 1s var(--lux);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .mira-intro {
-    display: none;
-  }
+#home [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
 }
 
-
-/* ==========================================================================
-   5. MICROANIMATIONS — усиление: вход, подсказки, блик
-   ========================================================================== */
-
-/* --- Карточки услуг: вход с лёгким масштабом и нажатие --- */
+/* ---------- 4.3 Карточки услуг ---------- */
 #services .grid > [data-reveal] {
-  transform: translateY(42px) scale(0.97);
-  transition: opacity 1s var(--lux), transform 1.1s var(--lux);
+  opacity: 0;
+  transform: translateY(46px) scale(0.965);
+  transition: opacity 0.9s var(--lux), transform 1s var(--lux);
 }
 
 #services .grid > [data-reveal].is-in {
+  opacity: 1;
   transform: none;
 }
 
 #services article {
-  transition: transform 0.7s var(--lux), box-shadow 0.6s var(--lux), scale 0.3s ease;
+  position: relative;
+  transition: translate 0.5s var(--lux), box-shadow 0.5s var(--lux), border-color 0.4s ease;
+  will-change: translate, transform;
 }
 
-#services article:active {
-  scale: 0.985;
+#services article:hover,
+#services article:focus-within {
+  translate: 0 -10px;
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow: 0 34px 70px -34px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(255, 255, 255, 0.08), 0 0 44px -18px rgba(226, 230, 235, 0.3);
 }
 
+/* световое пятно следует за курсором (--mx/--my ставит main.js) */
 #services article::after {
-  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.16), transparent 68%);
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.14), transparent 66%);
 }
 
-/* --- Портфолио: вход с масштабом, блик по наведению, подсказка ползунка --- */
-#works figure {
-  transition: opacity 1s var(--lux), transform 0.7s var(--lux), scale 1s var(--lux), border-color 0.5s ease, box-shadow 0.6s var(--lux);
+#services article:hover::after,
+#services article:focus-within::after {
+  opacity: 1;
 }
 
+#services article div.shine > img {
+  transition: scale 1.1s var(--lux), filter 0.6s ease;
+}
+
+#services article:hover div.shine > img,
+#services article:focus-within div.shine > img {
+  scale: 1.12;
+  filter: brightness(1.07);
+}
+
+#services article > div.shine > span.absolute {
+  transition: transform 0.5s var(--lux), letter-spacing 0.5s var(--lux), color 0.4s ease;
+}
+
+#services article:hover > div.shine > span.absolute,
+#services article:focus-within > div.shine > span.absolute {
+  transform: translateY(-3px);
+  letter-spacing: 0.38em;
+  color: #fff;
+}
+
+#services article div[class*="text-white/45"] {
+  transition: color 0.35s ease, transform 0.5s var(--lux);
+}
+
+#services article:hover div[class*="text-white/45"],
+#services article:focus-within div[class*="text-white/45"] {
+  color: rgba(255, 255, 255, 0.8);
+  transform: translateX(3px);
+}
+
+#services article button:active {
+  scale: 0.96;
+}
+
+#services article h3 {
+  transition: letter-spacing 0.5s var(--lux);
+}
+
+#services article:hover h3 {
+  letter-spacing: -0.005em;
+}
+
+/* ---------- 4.4 Портфолио ---------- */
 #works figure[data-reveal] {
-  scale: 0.97;
+  opacity: 0;
+  transform: translateY(30px) scale(0.97);
+  transition: opacity 0.9s var(--lux), transform 1s var(--lux), border-color 0.4s ease, box-shadow 0.5s var(--lux);
 }
 
 #works figure[data-reveal].is-in {
-  scale: 1;
+  opacity: 1;
+  transform: none;
 }
 
+#works figure:hover,
+#works figure:focus-within {
+  translate: 0 -10px;
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow: 0 36px 70px -38px rgba(0, 0, 0, 0.95), 0 0 44px -18px rgba(226, 230, 235, 0.3);
+}
+
+#works figure img {
+  transition: transform 1.2s var(--lux);
+  will-change: transform;
+}
+
+#works figure:hover img,
+#works figure:focus-within img {
+  transform: scale(1.07);
+}
+
+/* блик по фото при наведении */
 #works figure::after {
   content: "";
   position: absolute;
@@ -3922,12 +3881,13 @@ body {
   width: 45%;
   pointer-events: none;
   opacity: 0;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
   transform: skewX(-18deg) translateX(-160%);
 }
 
-#works figure:hover::after {
-  animation: fig-shine 1.1s var(--lux) forwards;
+#works figure:hover::after,
+#works figure:focus-within::after {
+  animation: fig-shine 1.05s var(--lux) forwards;
 }
 
 @keyframes fig-shine {
@@ -3946,6 +3906,22 @@ body {
   }
 }
 
+/* ползунок «до/после»: мягкое свечение и подсказка пульсом */
+#works figure [role="slider"] {
+  transition: scale 0.4s var(--lux), box-shadow 0.4s ease;
+}
+
+#works figure:hover [role="slider"],
+#works figure:focus-within [role="slider"] {
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.08), 0 0 28px rgba(255, 255, 255, 0.4);
+}
+
+#works figure div.select-none.is-dragging [role="slider"],
+#works figure [role="slider"]:active {
+  scale: 1.12;
+  box-shadow: 0 0 0 9px rgba(255, 255, 255, 0.1), 0 0 36px rgba(255, 255, 255, 0.5);
+}
+
 #works figure [role="slider"]::after {
   content: "";
   position: absolute;
@@ -3953,132 +3929,115 @@ body {
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.5);
   pointer-events: none;
-  animation: slider-ping 3.8s ease-out 0.4s infinite;
+  animation: slider-ping 3.6s ease-out 0.6s infinite;
 }
 
 @keyframes slider-ping {
   0% {
     transform: scale(1);
-    opacity: 0.6;
+    opacity: 0.55;
   }
 
-  22% {
-    transform: scale(1.9);
+  24% {
+    transform: scale(2);
     opacity: 0;
   }
 
   100% {
-    transform: scale(1.9);
+    transform: scale(2);
     opacity: 0;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  #services .grid > [data-reveal] {
-    transform: none !important;
-  }
-
-  #works figure[data-reveal] {
-    scale: 1 !important;
-  }
-
-  #works figure::after,
-  #works figure [role="slider"]::after,
-  #services .shine::before,
-  #works .grid > figure .select-none::before {
-    animation: none !important;
-    display: none;
-  }
+#works figcaption > div > p:first-child {
+  transition: transform 0.5s var(--lux);
 }
 
-
-/* ==========================================================================
-   6. MICROANIMATIONS — наклон карточек услуг за курсором, усиление ховера
-   ========================================================================== */
-
-#services article {
-  transform-style: preserve-3d;
-  transition: transform 0.28s ease-out, translate 0.6s var(--lux), box-shadow 0.6s var(--lux), scale 0.3s ease;
-}
-
-#services article:hover {
-  translate: 0 -8px;
-}
-
-#services article:hover > div.shine > img {
-  scale: 1.1;
-}
-
-#works figure:hover,
-#works figure:focus-within {
-  transform: translateY(-8px);
-}
-
-#works figure:hover div.select-none img,
-#works figure:focus-within div.select-none img {
-  transform: scale(1.06);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #services article,
-  #services article:hover {
-    transform: none !important;
-    translate: 0 !important;
-  }
-}
-
-
-/* ==========================================================================
-   7. MICROANIMATIONS — авто-блики и пульс ползунка (видны и без наведения,
-      в том числе на телефоне)
-   ========================================================================== */
-
-#services .shine::before,
-#works .grid > figure .select-none::before {
-  content: "";
-  position: absolute;
-  top: -20%;
-  bottom: -20%;
-  left: 0;
-  z-index: 2;
-  width: 45%;
-  pointer-events: none;
-  opacity: 0;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
-  transform: skewX(-18deg) translateX(-160%);
-  animation: auto-shimmer 6.5s var(--lux) infinite;
-}
-
-#works .grid > figure .select-none::before {
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
-}
-
-#services .grid > :nth-child(2) .shine::before { animation-delay: 0.9s; }
-#services .grid > :nth-child(6) .shine::before { animation-delay: 1.7s; }
-#services .grid > :nth-child(3) .shine::before { animation-delay: 2.4s; }
-#services .grid > :nth-child(4) .shine::before { animation-delay: 3.2s; }
-#services .grid > :nth-child(5) .shine::before { animation-delay: 4.2s; }
-#services .grid > :nth-child(1) .shine::before { animation-delay: 5.3s; }
-
-#works .grid > figure:nth-child(2n) .select-none::before { animation-delay: 2.6s; }
-#works .grid > figure:nth-child(3n) .select-none::before { animation-delay: 4.1s; }
-
-@keyframes auto-shimmer {
-  0%, 84% {
-    opacity: 0;
-    transform: skewX(-18deg) translateX(-160%);
-  }
-
-  87% {
-    opacity: 1;
-  }
-
-  99%, 100% {
-    opacity: 0;
-    transform: skewX(-18deg) translateX(380%);
-  }
+#works figure:hover figcaption > div > p:first-child,
+#works figure:focus-within figcaption > div > p:first-child {
+  transform: translateX(4px);
 }
 
 #works figure.is-in:active {
-  scale: 0.985;
+  scale: 0.99;
+}
+
+/* ---------- 4.5 Телефон и планшет: то же видно без наведения ----------
+   Длинный цикл авто-блика по фото карточек + пульс ползунка выше. */
+@media (hover: none) {
+  #services .shine::before,
+  #works .grid > figure .select-none::before {
+    content: "";
+    position: absolute;
+    top: -20%;
+    bottom: -20%;
+    left: 0;
+    z-index: 2;
+    width: 48%;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+    transform: skewX(-18deg) translateX(-160%);
+    animation: auto-shimmer 7s var(--lux) infinite;
+  }
+
+  #services .grid > :nth-child(2) .shine::before { animation-delay: 0.9s; }
+  #services .grid > :nth-child(3) .shine::before { animation-delay: 1.8s; }
+  #services .grid > :nth-child(4) .shine::before { animation-delay: 2.7s; }
+  #services .grid > :nth-child(5) .shine::before { animation-delay: 3.6s; }
+  #services .grid > :nth-child(6) .shine::before { animation-delay: 4.5s; }
+
+  #works .grid > figure:nth-child(2n) .select-none::before { animation-delay: 2.2s; }
+  #works .grid > figure:nth-child(3n) .select-none::before { animation-delay: 5.1s; }
+
+  @keyframes auto-shimmer {
+    0%, 86% {
+      opacity: 0;
+      transform: skewX(-18deg) translateX(-160%);
+    }
+
+    89% {
+      opacity: 1;
+    }
+
+    100% {
+      opacity: 0;
+      transform: skewX(-18deg) translateX(380%);
+    }
+  }
+}
+
+/* ---------- 4.6 Уменьшение движения: без смещений, но контент виден ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .mira-intro {
+    display: none;
+  }
+
+  #home .hero-in,
+  #home [data-reveal],
+  #services .grid > [data-reveal],
+  #works figure[data-reveal] {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  #services article,
+  #services article:hover,
+  #works figure,
+  #works figure:hover,
+  [data-reveal],
+  [data-word] {
+    translate: 0 !important;
+    transition: none !important;
+  }
+
+  #services .shine::before,
+  #works .grid > figure .select-none::before,
+  #works figure::after,
+  #works figure [role="slider"]::after {
+    animation: none !important;
+    display: none !important;
+  }
 }

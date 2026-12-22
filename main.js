@@ -127,11 +127,17 @@ window.MIRA_PRICING = {
       revealAll($("header"));
       var home = $("#home");
       if (!home) return;
-      $$("[data-reveal]", home).forEach(function (el, i) { el.style.transitionDelay = 0.45 + i * 0.12 + "s"; });
+      $$("[data-reveal]", home).forEach(function (el, i) { el.style.transitionDelay = 1.25 + i * 0.11 + "s"; });
+      $$("[data-word]", $("h1")).forEach(function (w, i) { w.style.transitionDelay = 1.3 + i * 0.14 + "s"; });
       var veil = $(".mira-intro");
-      if (veil) setTimeout(function () { revealAll(home); }, 380);
+      if (veil) setTimeout(function () { revealAll(home); }, 1250);
       else revealAll(home);
     });
+    // Страховка: если наблюдатель не сработал, контент всё равно показываем
+    setTimeout(function () {
+      $$("[data-reveal]").forEach(function (el) { el.classList.add("is-in"); });
+      $$("[data-word]").forEach(function (el) { el.classList.add("is-in"); });
+    }, 4200);
   }
 
   /* ---------------- Шапка ---------------- */
@@ -807,8 +813,8 @@ window.MIRA_PRICING = {
       card.style.setProperty("--mx", Math.round(px * 100) + "%");
       card.style.setProperty("--my", Math.round(py * 100) + "%");
       if (reduced || e.pointerType === "touch") return;
-      var rx = ((0.5 - py) * 5).toFixed(2);
-      var ry = ((px - 0.5) * 6).toFixed(2);
+      var rx = ((0.5 - py) * 6).toFixed(2);
+      var ry = ((px - 0.5) * 8).toFixed(2);
       card.style.transform = "perspective(900px) rotateX(" + rx + "deg) rotateY(" + ry + "deg)";
     });
     card.addEventListener("pointerleave", function () {
