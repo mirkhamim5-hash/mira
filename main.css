@@ -4041,3 +4041,260 @@ body {
     display: none !important;
   }
 }
+
+/* ==========================================================================
+   5. КАРУСЕЛЬ ПЕРВОГО ЭКРАНА
+   ========================================================================== */
+
+/* ---------- 5.1 Слайды: плавная смена фона и медленный наезд кадра ---------- */
+.hero-slider {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: #080808;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1.1s var(--lux), visibility 0s linear 1.1s;
+  will-change: opacity;
+}
+
+.hero-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 1;
+  transition: opacity 1.1s var(--lux), visibility 0s;
+}
+
+.hero-slide img {
+  object-fit: cover;
+}
+
+.hero-slide.is-active img {
+  animation: hero-slide-zoom 7.2s var(--lux) both;
+}
+
+@keyframes hero-slide-zoom {
+  from {
+    transform: scale(1.08);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+/* ---------- 5.2 Управление: номера-индикаторы с прогрессом, подпись, стрелки ---------- */
+.hero-carousel-ui {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 28px;
+}
+
+.hero-dots {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: -8px;
+}
+
+.hero-dot {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 8px;
+  border: 0;
+  background: none;
+  color: rgba(255, 255, 255, 0.42);
+  font-family: "Unbounded", ui-sans-serif, system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.22em;
+  cursor: pointer;
+  transition: color 0.4s ease;
+}
+
+.hero-dot:hover,
+.hero-dot:focus-visible {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.hero-dot:focus-visible,
+.hero-arrow:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.7);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.hero-dot.is-active {
+  color: #fff;
+}
+
+.hero-dot-track {
+  display: block;
+  width: 44px;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+}
+
+.hero-dot-fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #fff, #b9bdc4);
+}
+
+#home.hero-playing .hero-dot.is-active .hero-dot-fill {
+  animation: hero-dot-fill var(--hero-interval, 5.6s) linear both;
+}
+
+#home.hero-paused .hero-dot.is-active .hero-dot-fill {
+  animation-play-state: paused;
+}
+
+@keyframes hero-dot-fill {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 100%;
+  }
+}
+
+.hero-carousel-side {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  min-width: 0;
+  margin-left: auto;
+}
+
+.hero-carousel-cap {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  color: rgba(255, 255, 255, 0.8);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hero-carousel-count {
+  display: inline-flex;
+  flex: none;
+  align-items: baseline;
+  gap: 6px;
+  font-family: "Unbounded", ui-sans-serif, system-ui, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.hero-carousel-count [data-hero-count] {
+  color: #fff;
+}
+
+.hero-carousel-slash {
+  opacity: 0.5;
+}
+
+.hero-arrows {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
+
+.hero-arrow {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  color: #fff;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition: border-color 0.4s ease, background-color 0.4s ease, transform 0.4s var(--lux);
+}
+
+.hero-arrow:hover {
+  border-color: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.hero-arrow:active {
+  transform: scale(0.94);
+}
+
+@media (max-width: 640px) {
+  .hero-carousel-ui {
+    gap: 10px 12px;
+    margin-top: 22px;
+  }
+
+  .hero-carousel-side {
+    gap: 10px;
+  }
+
+  .hero-carousel-cap {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+  }
+
+  .hero-dot-track {
+    width: 36px;
+  }
+
+  .hero-arrow {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide,
+  .hero-slide.is-active {
+    transition: none !important;
+  }
+
+  .hero-slide:not(.is-active) {
+    display: none;
+  }
+
+  .hero-slide.is-active img {
+    animation: none !important;
+  }
+
+  #home.hero-playing .hero-dot.is-active .hero-dot-fill {
+    width: 100%;
+    animation: none !important;
+  }
+
+  .hero-dot,
+  .hero-arrow {
+    transition: none !important;
+  }
+}

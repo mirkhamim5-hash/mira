@@ -835,4 +835,155 @@ window.MIRA_PRICING = {
     box.addEventListener("pointerleave", off);
   });
 
+  /* ---------------- Карусель первого экрана ----------------
+     Автопрокрутка фоновых слайдов запускается после заставки, когда
+     страница открыта. Управление: номера-индикаторы, стрелки, свайп,
+     клавиши ←/→. Пауза при наведении/фокусе на управлении, при скрытой
+     вкладке и когда первый экран вне зоны видимости. Для reduce-motion
+     автопрокрутки нет — слайды переключаются только вручную. */
+  var heroHome = $("#home");
+  var heroSlider = $("[data-hero-slider]");
+  if (heroHome && heroSlider) {
+    var heroSlides = $$("[data-hero-slide]", heroSlider);
+    var heroDots = $$("[data-hero-dot]", heroHome);
+    var heroUi = $(".hero-carousel-ui", heroHome);
+    var heroCaption = $("[data-hero-caption]", heroHome);
+    var heroCount = $("[data-hero-count]", heroHome);
+    var heroTotal = $("[data-hero-total]", heroHome);
+    var heroTitles = heroSlides.map(function (s) { return s.getAttribute("data-hero-title") || ""; });
+    var heroDelay = 5600;
+    var heroIdx = 0;
+    var heroPlaying = false;
+    var heroPaused = false;
+    var heroHolds = {};
+    var heroTimer = null;
+    var heroRemain = heroDelay;
+    var heroTick = 0;
+    var heroPad = function (n) { return (n < 10 ? "0" : "") + n; };
+
+    function heroGo(i) {
+      heroIdx = (i + heroSlides.length) % heroSlides.length;
+      heroSlides.forEach(function (s, k) {
+        var on = k === heroIdx;
+        s.classList.toggle("is-active", on);
+        s.setAttribute("aria-hidden", on ? "false" : "true");
+      });
+      heroDots.forEach(function (d, k) {
+        var on = k === heroIdx;
+        d.classList.toggle("is-active", on);
+        if (on) d.setAttribute("aria-current", "true");
+        else d.removeAttribute("aria-current");
+      });
+      if (heroCaption) heroCaption.textContent = heroTitles[heroIdx];
+      if (heroCount) heroCount.textContent = heroPad(heroIdx + 1);
+    }
+
+    function heroRestartBar() {
+      if (!heroPlaying) return;
+      var d = heroDots[heroIdx];
+      if (d) {
+        d.classList.remove("is-active");
+        void d.offsetWidth;
+        d.classList.add("is-active");
+      }
+      heroRemain = heroDelay;
+      if (heroPaused) return;
+      heroTick = Date.now();
+      clearTimeout(heroTimer);
+      heroTimer = setTimeout(function () { heroGo(heroIdx + 1); heroRestartBar(); }, heroDelay);
+    }
+
+    function heroHold(key, on) {
+      heroHolds[key] = on;
+      var now = false;
+      for (var k in heroHolds) if (heroHolds[k]) now = true;
+      if (now === heroPaused) return;
+      heroPaused = now;
+      heroHome.classList.toggle("hero-paused", heroPaused);
+      if (!heroPlaying) return;
+      clearTimeout(heroTimer);
+      if (heroPaused) {
+        heroRemain = Math.max(0, heroRemain - (Date.now() - heroTick));
+      } else {
+        heroTick = Date.now();
+        if (!heroRemain) heroRemain = heroDelay;
+        heroTimer = setTimeout(function () { heroGo(heroIdx + 1); heroRestartBar(); }, heroRemain);
+      }
+    }
+
+    function heroStep(dir) {
+      heroGo(heroIdx + dir);
+      heroRestartBar();
+    }
+
+    heroHome.style.setProperty("--hero-interval", heroDelay + "ms");
+    if (heroTotal) heroTotal.textContent = heroPad(heroSlides.length);
+    heroGo(0);
+
+    heroDots.forEach(function (d) {
+      d.addEventListener("click", function () {
+        var n = parseInt(d.getAttribute("data-hero-dot"), 10);
+        if (!isNaN(n)) { heroGo(n); heroRestartBar(); }
+      });
+    });
+    $$("[data-hero-prev]", heroHome).forEach(function (b) { b.addEventListener("click", function () { heroStep(-1); }); });
+    $$("[data-hero-next]", heroHome).forEach(function (b) { b.addEventListener("click", function () { heroStep(1); }); });
+
+    if (heroUi) {
+      heroUi.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowLeft") { e.preventDefault(); heroStep(-1); }
+        else if (e.key === "ArrowRight") { e.preventDefault(); heroStep(1); }
+      });
+      heroUi.addEventListener("mouseenter", function () { heroHold("hover", true); });
+      heroUi.addEventListener("mouseleave", function () { heroHold("hover", false); });
+      heroUi.addEventListener("focusin", function () { heroHold("focus", true); });
+      heroUi.addEventListener("focusout", function (e) {
+        if (!heroUi.contains(e.relatedTarget)) heroHold("focus", false);
+      });
+    }
+
+    // Свайп по первому экрану (телефон/планшет и перетаскивание мышью)
+    var swipeX = 0, swipeY = 0, swiping = false;
+    heroHome.addEventListener("pointerdown", function (e) {
+      if (e.target.closest && e.target.closest("a,button,input,select,textarea,label")) return;
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      swiping = true;
+      swipeX = e.clientX;
+      swipeY = e.clientY;
+      heroHold("drag", true);
+    });
+    window.addEventListener("pointerup", function (e) {
+      if (!swiping) return;
+      swiping = false;
+      heroHold("drag", false);
+      var dx = e.clientX - swipeX;
+      var dy = e.clientY - swipeY;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.3) heroStep(dx < 0 ? 1 : -1);
+    });
+    window.addEventListener("pointercancel", function () {
+      if (!swiping) return;
+      swiping = false;
+      heroHold("drag", false);
+    });
+
+    document.addEventListener("visibilitychange", function () { heroHold("hidden", document.hidden); });
+    heroHold("hidden", document.hidden);
+
+    if ("IntersectionObserver" in window) {
+      var heroIo = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { heroHold("offscreen", !en.isIntersecting); });
+      }, { threshold: 0.15 });
+      heroIo.observe(heroHome);
+    }
+
+    if (!reduced) {
+      var heroVeil = $(".mira-intro");
+      setTimeout(function () {
+        heroPlaying = true;
+        heroHome.classList.add("hero-playing");
+        heroRestartBar();
+      }, heroVeil ? 2600 : 900);
+    }
+  }
+
 })();
