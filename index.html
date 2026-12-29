@@ -36,5 +36,53 @@
 <script src="images.js?v=20261219e"></script>
 <script src="main.js?v=20261223a"></script>
 
+<!-- Карусель: «Наши услуги» и «Наши работы» -->
+<style>
+.mira-car{display:flex!important;gap:1.25rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 0;scrollbar-width:none}
+.mira-car::-webkit-scrollbar{display:none}
+.mira-car>*{flex:0 0 85%;min-width:0;scroll-snap-align:start;opacity:1!important;transform:none!important}
+.mira-car>[hidden]{display:none!important}
+#works .mira-car{align-items:flex-start}
+#works .mira-car .select-none{aspect-ratio:4/3!important}
+@media(min-width:640px){.mira-car>*{flex-basis:calc((100% - 1.25rem)/2)}}
+@media(min-width:1024px){#services .mira-car>*{flex-basis:calc((100% - 2.5rem)/3)}}
+.mira-nav{display:flex;justify-content:flex-end;gap:.75rem;margin-top:1.25rem}
+.mira-nav[hidden]{display:none}
+.mira-nav button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.25);color:#fff;font-size:20px;transition:background .3s,color .3s,opacity .3s}
+.mira-nav button:hover:not(:disabled){background:#fff;color:#000}
+.mira-nav button:disabled{opacity:.3;cursor:default}
+</style>
+<script>
+(function(){
+  var calm=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  ["services","works"].forEach(function(id){
+    var track=document.querySelector("#"+id+" div.grid.gap-5");
+    if(!track)return;
+    track.classList.add("mira-car");
+    var nav=document.createElement("div");
+    nav.className="mira-nav";
+    nav.innerHTML='<button type="button" aria-label="Назад">←</button><button type="button" aria-label="Вперёд">→</button>';
+    track.after(nav);
+    var prev=nav.firstChild,next=nav.lastChild;
+    function move(dir){
+      var card=track.querySelector(":scope > :not([hidden])");
+      track.scrollBy({left:dir*(card.offsetWidth+20),behavior:calm?"auto":"smooth"});
+    }
+    function update(){
+      var max=track.scrollWidth-track.clientWidth;
+      nav.hidden=max<=2;
+      prev.disabled=track.scrollLeft<=2;
+      next.disabled=track.scrollLeft>=max-2;
+    }
+    prev.onclick=function(){move(-1)};
+    next.onclick=function(){move(1)};
+    track.addEventListener("scroll",update,{passive:true});
+    window.addEventListener("resize",update);
+    new MutationObserver(function(){track.scrollLeft=0;update()})
+      .observe(track,{subtree:true,attributes:true,attributeFilter:["hidden"]});
+    update();
+  });
+})();
+</script>
 </body>
 </html>
