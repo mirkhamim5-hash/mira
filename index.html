@@ -46,11 +46,6 @@
 #works .mira-car .select-none{aspect-ratio:4/3!important}
 @media(min-width:640px){.mira-car>*{flex-basis:calc((100% - 1.25rem)/2)}}
 @media(min-width:1024px){#services .mira-car>*{flex-basis:calc((100% - 2.5rem)/3)}}
-.mira-nav{display:flex;justify-content:flex-end;gap:.75rem;margin-top:1.25rem}
-.mira-nav[hidden]{display:none}
-.mira-nav button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.25);color:#fff;font-size:20px;transition:background .3s,color .3s,opacity .3s}
-.mira-nav button:hover:not(:disabled){background:#fff;color:#000}
-.mira-nav button:disabled{opacity:.3;cursor:default}
 </style>
 <script>
 (function(){
@@ -59,28 +54,25 @@
     var track=document.querySelector("#"+id+" div.grid.gap-5");
     if(!track)return;
     track.classList.add("mira-car");
-    var nav=document.createElement("div");
-    nav.className="mira-nav";
-    nav.innerHTML='<button type="button" aria-label="Назад">←</button><button type="button" aria-label="Вперёд">→</button>';
-    track.after(nav);
-    var prev=nav.firstChild,next=nav.lastChild;
-    function move(dir){
+    var timer;
+    function step(){
+      if(document.hidden||track.querySelector(":focus-visible"))return;
       var card=track.querySelector(":scope > :not([hidden])");
-      track.scrollBy({left:dir*(card.offsetWidth+20),behavior:calm?"auto":"smooth"});
+      if(!card)return;
+      if(track.scrollLeft>=track.scrollWidth-track.clientWidth-2)track.scrollTo({left:0,behavior:"smooth"});
+      else track.scrollBy({left:card.offsetWidth+20,behavior:"smooth"});
     }
-    function update(){
-      var max=track.scrollWidth-track.clientWidth;
-      nav.hidden=max<=2;
-      prev.disabled=track.scrollLeft<=2;
-      next.disabled=track.scrollLeft>=max-2;
-    }
-    prev.onclick=function(){move(-1)};
-    next.onclick=function(){move(1)};
-    track.addEventListener("scroll",update,{passive:true});
-    window.addEventListener("resize",update);
-    new MutationObserver(function(){track.scrollLeft=0;update()})
+    function stop(){clearInterval(timer)}
+    function start(){stop();if(!calm)timer=setInterval(step,5000)}
+    // пауза, пока посетитель смотрит карточку (мышь или палец)
+    track.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse")stop()});
+    track.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse")start()});
+    track.addEventListener("touchstart",stop,{passive:true});
+    track.addEventListener("touchend",start);
+    track.addEventListener("touchcancel",start);
+    new MutationObserver(function(){track.scrollLeft=0})
       .observe(track,{subtree:true,attributes:true,attributeFilter:["hidden"]});
-    update();
+    start();
   });
 })();
 </script>
